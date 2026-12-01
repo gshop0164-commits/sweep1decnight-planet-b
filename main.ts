@@ -12,7 +12,8 @@ function checkLine(text: string, limit: number): void {
   if (!text) throw new Error("empty entry");
   // A review must fit on one line, so any line break is a failure.
   if (/\r|\n/.test(text)) throw new Error("entry contains a newline");
-  // And it must stay inside the bounty character budget.
+  // And it must stay inside the bounty character budget. Note the em dash
+  // in the text counts as one character, same as any letter.
   if (text.length > limit) throw new Error(`too long: ${text.length} > ${limit}`);
 }
 
@@ -24,4 +25,4 @@ writeFileSync(file, entry, "utf8");
 
 const back = readFileSync(file, "utf8");
 if (back !== entry) throw new Error("verification failed: file content differs");
-console.log(`entry.txt written (${back.length} chars)`);
+console.log(`entry.txt written (${back.length} chars, limit ${LIMIT})`);
